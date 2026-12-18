@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Xmas</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="sky-canvas"></canvas>
+
+    <div class="moon"></div>
+
+    <div class="winter-landscape">
+      <svg
+        viewBox="0 0 1440 260"
+        preserveAspectRatio="none"
+        class="landscape-svg"
+      >
+        <defs>
+          <linearGradient id="snowBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a8bdd4" />
+            <stop offset="100%" stop-color="#6e86a3" />
+          </linearGradient>
+          <linearGradient id="snowMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dce7f2" />
+            <stop offset="100%" stop-color="#9cb3cc" />
+          </linearGradient>
+          <linearGradient id="snowFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#cfe0f0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Hintere Schneehügel -->
+        <path
+          d="M0,150 Q320,85 720,145 T1440,120 L1440,260 L0,260 Z"
+          fill="url(#snowBack)"
+        />
+
+        <!-- Tannen im Hintergrund -->
+        <g fill="#122738">
+          <polygon points="140,125 120,175 160,175" />
+          <polygon points="140,105 124,148 156,148" />
+          <polygon points="185,135 168,180 202,180" />
+          <polygon points="185,115 171,155 199,155" />
+          <polygon points="1180,120 1160,170 1200,170" />
+          <polygon points="1180,100 1164,145 1196,145" />
+          <polygon points="1240,130 1222,178 1258,178" />
+        </g>
+
+        <!-- Mittlere Schneehügel -->
+        <path
+          d="M0,175 Q440,115 880,180 T1440,155 L1440,260 L0,260 Z"
+          fill="url(#snowMid)"
+        />
+
+        <!-- Verschneites Dorf (Häuser mit warmem Licht) -->
+        <!-- Haus 1 (Links) -->
+        <g transform="translate(260, 128)">
+          <rect x="8" y="24" width="54" height="38" fill="#2c3e50" />
+          <!-- Verschneites Dach -->
+          <polygon
+            points="0,26 35,2 70,26"
+            fill="#ffffff"
+            stroke="#b8cce0"
+            stroke-width="1.5"
+          />
+          <!-- Schornstein -->
+          <rect x="46" y="6" width="8" height="14" fill="#1e2b37" />
+          <!-- Beleuchtete Fenster -->
+          <rect
+            x="17"
+            y="34"
+            width="12"
+            height="14"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+          <rect
+            x="41"
+            y="34"
+            width="12"
+            height="14"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+        </g>
+
+        <!-- Haus 2 (Kleines Häuschen daneben) -->
+        <g transform="translate(345, 142)">
+          <rect x="6" y="18" width="42" height="30" fill="#233342" />
+          <polygon
+            points="0,20 27,2 54,20"
+            fill="#ffffff"
+            stroke="#b8cce0"
+            stroke-width="1.5"
+          />
+          <rect
+            x="15"
+            y="26"
+            width="10"
+            height="11"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+          <rect
+            x="31"
+            y="26"
+            width="10"
+            height="11"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+        </g>
+
+        <!-- Haus 3 (Rechts) -->
+        <g transform="translate(1030, 134)">
+          <rect x="8" y="24" width="58" height="40" fill="#28394a" />
+          <polygon
+            points="0,26 37,2 74,26"
+            fill="#ffffff"
+            stroke="#b8cce0"
+            stroke-width="1.5"
+          />
+          <rect x="14" y="6" width="8" height="14" fill="#1e2b37" />
+          <rect
+            x="18"
+            y="34"
+            width="13"
+            height="15"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+          <rect
+            x="43"
+            y="34"
+            width="13"
+            height="15"
+            rx="1"
+            fill="#ffd97d"
+            class="window-glow"
+          />
+        </g>
+
+        <!-- Tannen im Vordergrund (mit Schneespitzen) -->
+        <g>
+          <!-- Tanne Links 1 -->
+          <polygon points="85,155 55,220 115,220" fill="#0d2622" />
+          <polygon points="85,130 60,185 110,185" fill="#12332d" />
+          <polygon points="85,108 66,152 104,152" fill="#174039" />
+          <polygon points="85,108 75,130 95,130" fill="#ffffff" />
+
+          <!-- Tanne Links 2 -->
+          <polygon points="460,165 438,218 482,218" fill="#0d2622" />
+          <polygon points="460,142 442,188 478,188" fill="#12332d" />
+          <polygon points="460,124 447,160 473,160" fill="#174039" />
+          <polygon points="460,124 452,142 468,142" fill="#ffffff" />
+
+          <!-- Tanne Rechts 1 -->
+          <polygon points="950,168 928,220 972,220" fill="#0d2622" />
+          <polygon points="950,145 932,190 968,190" fill="#12332d" />
+          <polygon points="950,126 937,162 963,162" fill="#174039" />
+          <polygon points="950,126 942,144 958,144" fill="#ffffff" />
+
+          <!-- Tanne Rechts 2 -->
+          <polygon points="1330,150 1298,220 1362,220" fill="#0d2622" />
+          <polygon points="1330,125 1304,185 1356,185" fill="#12332d" />
+          <polygon points="1330,102 1310,150 1350,150" fill="#174039" />
+          <polygon points="1330,102 1319,125 1341,125" fill="#ffffff" />
+        </g>
+
+        <!-- Vorderste helle Schneedecke -->
+        <path
+          d="M0,205 Q380,175 760,210 T1440,190 L1440,260 L0,260 Z"
+          fill="url(#snowFront)"
+        />
+      </svg>
+    </div>
+
+    <main class="stage">
+      <!-- SZENE 1: Schlitten mit 3 Rentieren -->
+      <div id="sleigh-team" class="sleigh-team">
+        <div class="magic-trail"></div>
+
+        <svg viewBox="0 0 620 140" class="sleigh-svg">
+          <!-- Zügel -->
+          <path
+            d="M 155 78 Q 280 92 530 68"
+            stroke="#d4af37"
+            stroke-width="1.5"
+            fill="none"
+            opacity="0.85"
+          />
+          <path
+            d="M 155 82 Q 280 96 420 70"
+            stroke="#d4af37"
+            stroke-width="1.2"
+            fill="none"
+            opacity="0.65"
+          />
+
+          <!-- Schlitten & Weihnachtsmann -->
+          <g class="santa-sleigh">
+            <path
+              d="M 25 115 L 155 115 C 175 115, 182 100, 172 92"
+              stroke="#d4af37"
+              stroke-width="4"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <line
+              x1="55"
+              y1="100"
+              x2="55"
+              y2="115"
+              stroke="#d4af37"
+              stroke-width="3"
+            />
+            <line
+              x1="125"
+              y1="100"
+              x2="125"
+              y2="115"
+              stroke="#d4af37"
+              stroke-width="3"
+            />
+            <circle cx="55" cy="75" r="22" fill="#5c1115" />
+            <path d="M 45 55 L 65 55 L 60 62 L 50 62 Z" fill="#d4af37" />
+            <circle cx="95" cy="65" r="16" fill="#8b1e24" />
+            <circle cx="97" cy="46" r="9" fill="#f5cbb7" />
+            <path d="M 92 48 Q 105 52 102 64 Q 90 62 92 48 Z" fill="#ffffff" />
+            <path d="M 88 42 L 106 42 L 93 26 Z" fill="#8b1e24" />
+            <circle cx="92" cy="25" r="3.5" fill="#ffffff" />
+            <path
+              d="M 30 70 Q 35 102 70 102 L 145 102 Q 160 102 162 82 L 130 82 Q 115 88 100 88 L 65 88 Q 48 88 30 70 Z"
+              fill="#8b1e24"
+              stroke="#d4af37"
+              stroke-width="2"
+            />
+          </g>
+
+          <!-- Rentier 3 -->
+          <g class="reindeer r3" transform="translate(275, 45)">
+            <ellipse cx="35" cy="38" rx="22" ry="11" fill="#8c5a32" />
+            <path d="M 48 34 L 58 16 L 68 18 L 56 38 Z" fill="#8c5a32" />
+            <path
+              d="M 56 16 L 52 4 M 54 10 L 48 8 M 58 16 L 62 4 M 60 10 L 65 8"
+              stroke="#d4af37"
+              stroke-width="1.8"
+              fill="none"
+            />
+            <path
+              d="M 20 45 L 8 62 M 26 46 L 18 65 M 46 45 L 58 62 M 50 44 L 65 56"
+              stroke="#6e4423"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Rentier 2 -->
+          <g class="reindeer r2" transform="translate(385, 40)">
+            <ellipse cx="35" cy="38" rx="22" ry="11" fill="#9c663b" />
+            <path d="M 48 34 L 58 16 L 68 18 L 56 38 Z" fill="#9c663b" />
+            <path
+              d="M 56 16 L 52 4 M 54 10 L 48 8 M 58 16 L 62 4 M 60 10 L 65 8"
+              stroke="#d4af37"
+              stroke-width="1.8"
+              fill="none"
+            />
+            <path
+              d="M 20 45 L 8 62 M 26 46 L 18 65 M 46 45 L 58 62 M 50 44 L 65 56"
+              stroke="#7a4d28"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Rentier 1 (Rudolf) -->
+          <g class="reindeer r1" transform="translate(495, 35)">
+            <ellipse cx="35" cy="38" rx="22" ry="11" fill="#a86f42" />
+            <path d="M 48 34 L 58 16 L 68 18 L 56 38 Z" fill="#a86f42" />
+            <path
+              d="M 56 16 L 52 4 M 54 10 L 48 8 M 58 16 L 62 4 M 60 10 L 65 8"
+              stroke="#d4af37"
+              stroke-width="1.8"
+              fill="none"
+            />
+            <path
+              d="M 20 45 L 8 62 M 26 46 L 18 65 M 46 45 L 58 62 M 50 44 L 65 56"
+              stroke="#85542d"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+            <circle
+              cx="69"
+              cy="18"
+              r="3.5"
+              fill="#ff2a2a"
+              class="rudolph-nose"
+            />
+          </g>
+        </svg>
+      </div>
+
+      <!-- SZENE 2 & 3: Das Kuvert und die GROSSE, verzierte Karte -->
+      <div id="envelope-scene" class="envelope-scene hidden">
+        <div id="envelope" class="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Die herausziehbare, vergrößerte Weihnachtskarte -->
+          <div id="greeting-card" class="card">
+            <div class="card-border-outer">
+              <div class="card-border-inner">
+                <!-- Goldene Eck-Verzierungen (SVG) -->
+                <svg class="corner-ornament top-left" viewBox="0 0 60 60">
+                  <path
+                    d="M4,54 L4,14 Q4,4 14,4 L54,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M10,42 L10,18 Q10,10 18,10 L42,10"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <circle cx="14" cy="14" r="3" fill="#d4af37" />
+                  <path
+                    d="M4,28 Q16,28 16,16 Q28,16 28,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <svg class="corner-ornament top-right" viewBox="0 0 60 60">
+                  <path
+                    d="M4,54 L4,14 Q4,4 14,4 L54,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M10,42 L10,18 Q10,10 18,10 L42,10"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <circle cx="14" cy="14" r="3" fill="#d4af37" />
+                  <path
+                    d="M4,28 Q16,28 16,16 Q28,16 28,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <svg class="corner-ornament bottom-left" viewBox="0 0 60 60">
+                  <path
+                    d="M4,54 L4,14 Q4,4 14,4 L54,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M10,42 L10,18 Q10,10 18,10 L42,10"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <circle cx="14" cy="14" r="3" fill="#d4af37" />
+                  <path
+                    d="M4,28 Q16,28 16,16 Q28,16 28,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                </svg>
+                <svg class="corner-ornament bottom-right" viewBox="0 0 60 60">
+                  <path
+                    d="M4,54 L4,14 Q4,4 14,4 L54,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M10,42 L10,18 Q10,10 18,10 L42,10"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <circle cx="14" cy="14" r="3" fill="#d4af37" />
+                  <path
+                    d="M4,28 Q16,28 16,16 Q28,16 28,4"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                </svg>
+
+                <!-- Stechpalmen-Verzierung oben (SVG) -->
+                <svg class="holly-header" viewBox="0 0 160 50">
+                  <!-- Linkes Blatt -->
+                  <path
+                    d="M75,30 Q55,15 35,24 Q45,30 38,38 Q58,38 75,30 Z"
+                    fill="#1e5631"
+                    stroke="#d4af37"
+                    stroke-width="1"
+                  />
+                  <!-- Rechtes Blatt -->
+                  <path
+                    d="M85,30 Q105,15 125,24 Q115,30 122,38 Q102,38 85,30 Z"
+                    fill="#1e5631"
+                    stroke="#d4af37"
+                    stroke-width="1"
+                  />
+                  <!-- Goldene Schnörkel -->
+                  <path
+                    d="M32,30 Q15,28 8,36"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <path
+                    d="M128,30 Q145,28 152,36"
+                    fill="none"
+                    stroke="#d4af37"
+                    stroke-width="1.2"
+                  />
+                  <!-- Rote Beeren -->
+                  <circle cx="80" cy="27" r="4.5" fill="#8b1e24" />
+                  <circle cx="75" cy="34" r="4.5" fill="#a8242b" />
+                  <circle cx="85" cy="34" r="4.5" fill="#8b1e24" />
+                </svg>
+
+                <h1>Merry Christmas</h1>
+                <p class="subtitle">&amp; a brilliant new year</p>
+
+                <div class="ornate-divider">
+                  <span></span>
+                  <i>✦</i>
+                  <span></span>
+                </div>
+
+                <p class="message">
+                  I wish you a wonderful Christmas season filled with plenty of
+                  peace, high spirits, and joy, and a happy start to the year
+                  2027!
+                  <br />All the best from Reinhild
+                </p>
+
+                <!-- Kleines Stern-Ornament unten -->
+                <svg class="holly-footer" viewBox="0 0 120 28">
+                  <line
+                    x1="15"
+                    y1="14"
+                    x2="48"
+                    y2="14"
+                    stroke="#d4af37"
+                    stroke-width="1"
+                  />
+                  <polygon
+                    points="60,4 63,11 70,14 63,17 60,24 57,17 50,14 57,11"
+                    fill="#d4af37"
+                  />
+                  <line
+                    x1="72"
+                    y1="14"
+                    x2="105"
+                    y2="14"
+                    stroke="#d4af37"
+                    stroke-width="1"
+                  />
+                </svg>
+
+                <span class="signature">Warm Christmas greetings</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rückseiten-Falze -->
+          <div class="envelope-pocket-left"></div>
+          <div class="envelope-pocket-right"></div>
+          <div class="envelope-pocket-bottom"></div>
+
+          <!-- Obere Klappe mit Wachssiegel -->
+          <div id="envelope-flap" class="envelope-flap">
+            <div class="wax-seal">X</div>
+          </div>
+        </div>
+
+        <button id="replay-btn" class="replay-btn hidden">play again</button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
